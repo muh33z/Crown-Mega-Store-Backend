@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     
     # Resend
     RESEND_API_KEY: str = ""
+    RESEND_FROM_EMAIL: str = "noreply@crownmegastore.shop"
     
     # Business
     BUSINESS_WHATSAPP: str

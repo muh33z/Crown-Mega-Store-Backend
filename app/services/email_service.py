@@ -175,9 +175,8 @@ class EmailService:
             # Set API key
             resend.api_key = settings.RESEND_API_KEY
             
-            # For sandbox/testing without verified domain, use onboarding@resend.dev
-            # For production with verified domain, use your domain email
-            from_email = "Crown Mega Store <onboarding@resend.dev>"
+            # Use verified custom domain
+            from_email = f"Crown Mega Store <{settings.RESEND_FROM_EMAIL}>"
             
             # Create email params
             params = {
