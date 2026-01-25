@@ -139,10 +139,15 @@ async def delete_product(product_id: str):
             detail='Product not found'
         )
     
-    # Delete product images first (due to foreign key constraint)
+    # Delete related records in the correct order due to foreign key constraints
+    
+    # 1. Delete user_activities referencing this product
+    db.table('user_activities').delete().eq('product_id', product_id).execute()
+    
+    # 2. Delete product images
     db.table('product_images').delete().eq('product_id', product_id).execute()
     
-    # Delete product
+    # 3. Delete the product itself
     db.table('products').delete().eq('id', product_id).execute()
     
     return {
